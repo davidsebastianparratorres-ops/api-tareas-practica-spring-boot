@@ -1,0 +1,20 @@
+### 1. Crear una tarea
+POST http://localhost:8080/api/tareas
+Content-Type: application/json
+
+{
+  "titulo": "Dominar el CRUD en Spring",
+  "completada": false
+}
+
+### 2. Buscar la tarea 1 (debe dar 200)
+GET http://localhost:8080/api/tareas/1
+
+### 3. Buscar una tarea que no existe (debe dar 404)
+GET http://localhost:8080/api/tareas/99
+
+### 4. Marcar la tarea 1 como completada (debe dar 200 con completada: true)
+PATCH http://localhost:8080/api/tareas/1/completar
+
+### 5. Eliminar la tarea 1 (debe dar 204 No Content)
+DELETE http://localhost:8080/api/tareas/1
