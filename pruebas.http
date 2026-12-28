@@ -1,4 +1,4 @@
-### 1. Crear una tarea
+### Crear una tarea
 POST http://localhost:8080/api/tareas
 Content-Type: application/json
 
@@ -7,14 +7,25 @@ Content-Type: application/json
   "completada": false
 }
 
-### 2. Buscar la tarea 1 (debe dar 200)
+### Mostrar tareas 
+GET http://localhost:8080/api/tareas
+
+### Buscar la tarea 1 (debe dar 200)
 GET http://localhost:8080/api/tareas/1
 
-### 3. Buscar una tarea que no existe (debe dar 404)
+### Buscar una tarea que no existe (debe dar 404)
 GET http://localhost:8080/api/tareas/99
 
-### 4. Marcar la tarea 1 como completada (debe dar 200 con completada: true)
+### Marcar la tarea 1 como completada (debe dar 200 con completada: true)
 PATCH http://localhost:8080/api/tareas/1/completar
 
-### 5. Eliminar la tarea 1 (debe dar 204 No Content)
+### Eliminar la tarea 1 (debe dar 204 No Content)
 DELETE http://localhost:8080/api/tareas/1
+
+### Crear tarea solo con el título
+POST http://localhost:8080/api/tareas
+Content-Type: application/json
+
+{
+  "titulo": "Probar arquitectura en capas"
+}
