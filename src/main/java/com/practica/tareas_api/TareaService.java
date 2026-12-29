@@ -8,9 +8,11 @@ import org.springframework.stereotype.Service;
 public class TareaService {
 
     private final TareaRepository tareaRepository;
-     // Spring inyecta el repositorio automáticamente
-    public TareaService(TareaRepository tareaRepository) {
+    private final ProyectoRepository proyectoRepository;
+    // Spring inyecta ambos repositorios automáticamente
+    public TareaService(TareaRepository tareaRepository, ProyectoRepository proyectoRepository) {
         this.tareaRepository = tareaRepository;
+        this.proyectoRepository = proyectoRepository;
     }
 
     public List<Tarea> listarTodas() {
@@ -23,8 +25,11 @@ public class TareaService {
     }
 
     public Tarea crear(CrearTareaDTO dto) {
-        Tarea nueva = new Tarea(dto.titulo(), false);
-        return tareaRepository.save(nueva); // Hace INSERT en SQL
+        Proyecto proyecto = proyectoRepository.findById(dto.proyectoId())
+                .orElseThrow(() -> new IllegalArgumentException("No existe un proyecto con el ID: " + dto.proyectoId()));
+
+        Tarea nueva = new Tarea(dto.titulo(), false, proyecto);
+        return tareaRepository.save(nueva);
     }
 
     public Optional<Tarea> marcarComoCompletada(Long id) {

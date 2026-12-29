@@ -45,3 +45,32 @@ Content-Type: application/json
 {
   "titulo": "Validar datos antes de guardar en MySQL"
 }
+
+### 1. Crear un proyecto (debe devolver 200 con "id": 1)
+POST http://localhost:8080/api/proyectos
+Content-Type: application/json
+
+{
+  "nombre": "Materia Desarrollo Backend"
+}
+
+### 2. Crear una tarea asociada al proyecto 1 (debe devolver 200 con el proyecto anidado)
+POST http://localhost:8080/api/tareas
+Content-Type: application/json
+
+{
+  "titulo": "Practicar relaciones ManyToOne en JPA",
+  "proyectoId": 1
+}
+
+### 3. Intentar crear una tarea con un proyecto inexistente (debe devolver 400 limpio)
+POST http://localhost:8080/api/tareas
+Content-Type: application/json
+
+{
+  "titulo": "Tarea huérfana",
+  "proyectoId": 999
+}
+
+### 4. Listar todas las tareas
+GET http://localhost:8080/api/tareas
