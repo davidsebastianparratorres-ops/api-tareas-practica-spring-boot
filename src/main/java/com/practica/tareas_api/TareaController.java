@@ -1,5 +1,6 @@
 package com.practica.tareas_api;
 
+import jakarta.validation.Valid;
 import java.util.List;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -35,7 +36,7 @@ public class TareaController {
     }
 
     @PostMapping
-    public Tarea crearTarea(@RequestBody CrearTareaDTO dto) {
+    public Tarea crearTarea(@Valid @RequestBody CrearTareaDTO dto) {
         return tareaService.crear(dto);
     }
 

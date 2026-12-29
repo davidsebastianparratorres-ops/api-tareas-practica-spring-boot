@@ -29,3 +29,19 @@ Content-Type: application/json
 {
   "titulo": "Probar arquitectura en capas"
 }
+
+### 1. Intentar crear una tarea inválida (debe dar 400 con tu mensaje)
+POST http://localhost:8080/api/tareas
+Content-Type: application/json
+
+{
+  "titulo": "  "
+}
+
+### 2. Intentar crear una tarea válida (debe dar 200 y guardarse en MySQL)
+POST http://localhost:8080/api/tareas
+Content-Type: application/json
+
+{
+  "titulo": "Validar datos antes de guardar en MySQL"
+}
