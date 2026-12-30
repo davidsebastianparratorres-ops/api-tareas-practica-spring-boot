@@ -19,6 +19,16 @@ public class TareaService {
         return tareaRepository.findAll();
     }
 
+    public List<Tarea> listarConFiltros(Long proyectoId, Boolean completada) {
+        if (proyectoId != null) {
+            return tareaRepository.findByProyectoId(proyectoId);
+        }
+        if (completada != null) {
+            return tareaRepository.findByCompletada(completada);
+        }
+        return tareaRepository.findAll();
+    }
+
     // Optional es una caja de Java que puede traer una Tarea o venir vacía
     public Optional<Tarea> buscarPorId(Long id) {
         return tareaRepository.findById(id);
